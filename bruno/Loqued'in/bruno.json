@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Loqued'in",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
