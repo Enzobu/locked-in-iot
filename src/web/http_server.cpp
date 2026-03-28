@@ -28,22 +28,30 @@ void setupHttpServer(Locker& l1, Locker& l2) {
         Serial.println("[HTTP] GET /locker/1/open");
         auto result = gLocker1->open();
 
-        String json = "{\"status\":\"" + statusToString(result) + "\"}";
+        String status = statusToString(result);
+        String json = "{\"status\":\"" + status + "\"}";
+
         Serial.print("[HTTP] Reponse locker 1 : ");
         Serial.println(json);
 
-        server.send(200, "application/json", json);
+        int httpCode = (result == LockerStatus::Failed) ? 500 : 200;
+
+        server.send(httpCode, "application/json", json);
     });
 
     server.on("/locker/2/open", []() {
         Serial.println("[HTTP] GET /locker/2/open");
         auto result = gLocker2->open();
 
-        String json = "{\"status\":\"" + statusToString(result) + "\"}";
+        String status = statusToString(result);
+        String json = "{\"status\":\"" + status + "\"}";
+
         Serial.print("[HTTP] Reponse locker 2 : ");
         Serial.println(json);
 
-        server.send(200, "application/json", json);
+        int httpCode = (result == LockerStatus::Failed) ? 500 : 200;
+
+        server.send(httpCode, "application/json", json);
     });
 
     server.onNotFound([]() {
