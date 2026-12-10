@@ -1,0 +1,22 @@
+meta {
+  name: Open locker remotely
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/admin/lockers/{{lockerId}}/open
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "reason": "Test de la carte apres flash"
+  }
+}
+
+docs {
+  Ouverture à distance : le backend envoie une commande signée à la carte et
+  attend sa réponse (5 s). Vérifie toute la chaîne de bout en bout.
+}

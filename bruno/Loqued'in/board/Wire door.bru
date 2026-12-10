@@ -1,0 +1,23 @@
+meta {
+  name: Wire door
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/admin/lockers/{{lockerId}}/door
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "deviceId": {{deviceId}},
+    "channel": {{channel}}
+  }
+}
+
+docs {
+  Câble un casier sur une porte de la carte : `channel` est la ligne de
+  DOOR_PINS (src/config/doors.h), à partir de 1. Les deux à null décâblent.
+}

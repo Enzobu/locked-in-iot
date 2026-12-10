@@ -1,6 +1,0 @@
-#pragma once
-
-#define LOCKER_1_LOCK_PIN D1
-#define LOCKER_2_LOCK_PIN D2
-#define LOCKER_1_SENSOR_PIN D5
-#define LOCKER_2_SENSOR_PIN D6

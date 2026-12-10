@@ -1,0 +1,20 @@
+meta {
+  name: Locker events
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/admin/locker-events?alerts=false
+  body: none
+  auth: inherit
+}
+
+params:query {
+  alerts: false
+}
+
+docs {
+  Journal des casiers : commandes, door_opened / door_closed, alertes
+  (alerts=true : alert_door_forced, alert_door_left_open), device_offline.
+}
