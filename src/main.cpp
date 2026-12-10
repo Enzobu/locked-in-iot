@@ -1,32 +1,30 @@
 #include <Arduino.h>
-#include "config/pins.h"
-#include "hardware/locker.h"
-#include "wifi/wifi_manager.h"
-#include "web/websocket_client.h"
 
-Locker locker1(LOCKER_1_LOCK_PIN, LOCKER_1_SENSOR_PIN, 1);
-Locker locker2(LOCKER_2_LOCK_PIN, LOCKER_2_SENSOR_PIN, 2);
+#include "board.h"
+#include "config/config.h"
+#include "net/backend_link.h"
+#include "net/wifi_manager.h"
+
+#ifdef LOCKEDIN_EXAMPLE_SECRETS
+#warning "src/config/secrets.h is missing: built with secrets.example.h (local dev values, never flash them in production)"
+#endif
+#if !WS_USE_TLS
+#warning "WS_USE_TLS is 0: the link to the backend is not encrypted (local development only)"
+#endif
 
 void setup() {
     Serial.begin(115200);
-    delay(500);
-
+    delay(200);
     Serial.println();
-    Serial.println("=================================");
-    Serial.println("Boot ESP casiers");
-    Serial.println("Initialisation du materiel...");
-    Serial.println("=================================");
+    Serial.printf("[BOOT] Locked-In firmware %s, carte %s\n", FIRMWARE_VERSION, DEVICE_ID);
 
-    locker1.begin();
-    locker2.begin();
-
-    connectWifi();
-    setupWebSocketClient(locker1, locker2);
-
-    Serial.println("Client WebSocket demarre");
-    Serial.println("Pret a recevoir des commandes");
+    beginBoard();
+    beginWifi();
+    beginBackendLink(onServerMessage);
 }
 
 void loop() {
-    handleWebSocketClient();
+    handleWifi();
+    handleBackendLink();
+    handleBoard();
 }
