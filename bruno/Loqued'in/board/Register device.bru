@@ -1,0 +1,25 @@
+meta {
+  name: Register device
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/admin/locker-devices
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "identifier": "bay-1-board-1",
+    "lockerBayId": {{lockerBayId}},
+    "channelCount": 2
+  }
+}
+
+docs {
+  Enregistre une carte. La réponse contient `secret`, affiché UNE SEULE FOIS :
+  le copier dans DEVICE_SECRET de src/config/secrets.h (avec DEVICE_ID =
+  identifier), puis flasher la carte. Ne jamais le committer.
+}

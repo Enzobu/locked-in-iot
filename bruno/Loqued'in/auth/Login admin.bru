@@ -1,0 +1,27 @@
+meta {
+  name: Login admin
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/admin/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{adminEmail}}",
+    "password": "{{adminPassword}}"
+  }
+}
+
+script:post-response {
+  bru.setVar("token", res.body.token);
+}
+
+docs {
+  Compte administrateur (ROLE_ADMIN) requis pour enrôler une carte. En dev,
+  les comptes de test sont dans docs/test-accounts.md du backend.
+}

@@ -1,0 +1,16 @@
+meta {
+  name: Revoke device
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/admin/locker-devices/{{deviceId}}/revoke
+  body: none
+  auth: inherit
+}
+
+docs {
+  Carte perdue ou volée : supprime son secret, la déconnecte, ses casiers ne
+  s'ouvrent plus.
+}

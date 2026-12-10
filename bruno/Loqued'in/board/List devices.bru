@@ -1,0 +1,15 @@
+meta {
+  name: List devices
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/admin/locker-devices
+  body: none
+  auth: inherit
+}
+
+docs {
+  Cartes enregistrées : identifiant, baie, hasCredentials, lastSeenAt.
+}
